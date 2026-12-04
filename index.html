@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crew Studio — Demo Website</title>
+<style>
+/* =========================================================
+   DESIGN SETTINGS — EDIT COLOURS, FONTS AND SIZES HERE
+   ========================================================= */
+:root{--navy:#0c2340;--ink:#202331;--muted:#737782;--cream:#f4f3ef;--line:#e4e4e1;--notice-bg:#090909;--gold:#c6ad77;--font:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);color:var(--ink);background:#fff}button,input{font:inherit}button{cursor:pointer}
+header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;gap:20px;background:#fff;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:-1.5px;font-size:25px;line-height:.85;color:var(--navy)}.brand span{display:block}nav{display:flex;gap:26px}nav a{color:#252832;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:1px}.header-actions{display:flex;gap:16px;align-items:center}.icon-btn{border:0;background:none;font-size:22px;color:var(--navy)}
+main{min-height:calc(100vh - 82px)}.hero{margin:28px auto;max-width:1280px;min-height:510px;background-position:center;background-size:cover;display:flex;align-items:center;padding:7%;color:white}.hero-copy{max-width:470px}.eyebrow{letter-spacing:3px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.96;margin:18px 0}.hero p{font-size:17px;line-height:1.6}.primary{background:var(--navy);color:#fff;border:0;padding:16px 25px;font-weight:700;border-radius:4px}.hero .primary{background:#fff;color:var(--navy)}
+.section{max-width:1180px;margin:55px auto;padding:0 24px}.section h2{font-size:28px}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:var(--cream);padding:12px}.product img{width:100%;height:280px;object-fit:cover;display:block}.product h3{margin:14px 0 5px}.product p{color:var(--muted);margin:0 0 12px}.tag{font-size:11px;letter-spacing:2px;color:var(--muted)}footer{background:var(--navy);color:white;padding:35px 6%;margin-top:60px}
+.page{display:none;max-width:1000px;margin:45px auto;padding:0 22px}.page.active{display:block}.panel{max-width:520px;margin:55px auto;padding:38px;background:#f6f6f3;border-radius:12px}.panel h1{margin-top:0;color:var(--navy)}.panel p{line-height:1.6;color:#555}.field{width:100%;padding:16px;border:1px solid #aaa;border-radius:7px;margin:8px 0 14px;background:white}.hint{font-size:13px;color:#666}.error{color:#a32121;min-height:20px}
+.notice{max-width:760px;margin:30px auto;background:var(--notice-bg);color:#fff;border-radius:8px;overflow:hidden;box-shadow:0 10px 35px #0002}.notice-top{height:250px;background:#07132b;display:flex;align-items:center;justify-content:space-between;padding:24px 7%;gap:20px}.scale{font-size:100px;color:var(--gold);line-height:1}.notice-top img{width:190px;height:220px;object-fit:cover;object-position:top;border-radius:4px}.notice-body{padding:40px 8% 46px}.demo-label{display:inline-block;color:#182c48;background:#e8d7a8;padding:7px 10px;border-radius:3px;font-weight:800;font-size:11px;letter-spacing:1px}.notice-body h2{font-size:27px;margin:25px 0}.notice-body p{font-size:20px;line-height:1.55;color:#eee}
+.decision{max-width:650px;margin:60px auto;text-align:center;padding:35px 24px}.decision h1{color:var(--navy);font-size:36px}.decision p{line-height:1.6;color:#555}.actions{display:flex;gap:14px;justify-content:center;margin:28px 0}.accept{background:#176b43;color:#fff;border:0;border-radius:5px;padding:16px 35px;font-weight:800}.decline{background:#fff;color:#333;border:1px solid #777;border-radius:5px;padding:16px 35px;font-weight:800}.result{display:none;margin:25px auto;padding:20px;border-radius:8px;max-width:500px;font-weight:700}.result.show{display:block}.success{background:#e7f5ed;color:#176b43}.unsuccess{background:#f8eaea;color:#9c2525}.back{background:none;border:0;color:var(--navy);font-weight:700;padding:12px 0}
+@media(max-width:700px){header{height:70px;padding:0 18px}nav{display:none}.hero{margin:12px;min-height:470px}.products{grid-template-columns:1fr 1fr}.product img{height:190px}.notice-top{height:185px}.scale{font-size:70px}.notice-top img{height:165px;width:135px}.notice-body{padding:28px 22px}.notice-body p{font-size:17px}.panel{padding:26px 20px;margin:25px auto}.actions{flex-direction:column}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brand"></div>
+  <nav id="navigation"></nav>
+  <div class="header-actions"><button class="icon-btn" aria-label="Search">⌕</button><button class="icon-btn" aria-label="Favourites">♡</button><button class="icon-btn" aria-label="Login" onclick="showPage('login')">♙</button><button class="icon-btn" aria-label="Bag">▢</button></div>
+</header>
+<main>
+<section id="home" class="page active" style="display:block">
+  <div class="hero" id="hero"><div class="hero-copy"><div class="eyebrow" id="heroEyebrow"></div><h1 id="heroTitle"></h1><p id="heroText"></p><button class="primary" id="heroButton" onclick="showPage('login')"></button></div></div>
+  <div class="section" id="new"><div class="tag" id="collectionEyebrow"></div><h2 id="collectionTitle"></h2><div class="products" id="products"></div></div>
+  <footer id="footerText"></footer>
+</section>
+<section id="login" class="page"><button class="back" onclick="showPage('home')">← Back to website</button><div class="panel"><div class="tag" id="loginEyebrow"></div><h1 id="loginTitle"></h1><p id="loginText"></p><form onsubmit="event.preventDefault();loginDemo()"><label for="username">Username</label><input class="field" id="username" autocomplete="username" placeholder="Enter username" required><label for="password">Password</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Enter password" required><div class="error" id="loginError"></div><button class="primary" id="loginButton" style="width:100%"></button></form></div></section>
+<section id="notice" class="page"><button class="back" onclick="showPage('home')">← Exit </button><div class="notice"><div class="notice-top"><div class="scale" id="noticeSymbol"></div><img id="noticePhoto" alt="Notice page picture"></div><div class="notice-body"><span class="demo-label" id="noticeLabel"></span><h2 id="noticeTitle"></h2><p id="noticeParagraphOne"></p><p id="noticeParagraphTwo"></p><p id="noticeParagraphThree"></p><p id="noticeParagraphFour"></p><p id="noticeParagraphFive"></p><button class="primary" id="continueButton" onclick="showPage('decision')"></button></div></div></section>
+<section id="decision" class="page"><button class="back" onclick="showPage('notice')">← Back to notice</button><div class="decision"><div class="tag" id="decisionEyebrow"></div><h1 id="decisionTitle"></h1><p id="decisionText"></p><div class="actions"><button class="accept" id="acceptButton" onclick="showResult(true)"></button><button class="decline" id="declineButton" onclick="showResult(false)"></button></div><div id="successResult" class="result success"></div><div id="declineResult" class="result unsuccess"></div><button class="back" id="homeButton" onclick="showPage('home')"></button></div></section>
+</main>
+<script>
+/* =====================================================================
+   MAIN WEBSITE SETTINGS — EDIT THIS SECTION TO CUSTOMISE THE WHOLE DEMO
+   PICTURES: put your image files inside the assets folder, then enter the
+   exact relative path, for example: "assets/my-picture.jpg".
+   LOGIN: edit SITE.login.username and SITE.login.password below.
+   ===================================================================== */
+const SITE = {
+  // BRAND / HEADER
+  brandLines: ["IMG", "MODELS"],
+  navigation: ["HOME", "NEW IN", "ABOUT"],
+  pageTitle: "Crew Studio — Demo Website",
+
+  // COLOURS AND DESIGN (also edit CSS variables at the top for more control)
+  colours: { navy: "#0c2340", ink: "#202331", cream: "#f4f3ef", notice: "#090909", gold: "#c6ad77" },
+
+  // HOMEPAGE — change text and image path here
+  hero: {
+    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85",
+    eyebrow: "THE NEW SEASON EDIT",
+    title: "STYLE THAT MOVES WITH YOU.",
+    text: "Discover considered essentials, fresh looks and everyday pieces made to feel like you.",
+    button: "EXPLORE THE COLLECTION"
+  },
+  collection: { eyebrow: "CURATED FOR YOU", title: "Explore the collection" },
+  // MAIN PAGE MODEL GALLERY — replace any path with your own file in assets/
+  // Example: image: "assets/my-new-model.jpg"
+  products: [
+    { image: "assets/model-01-editorial-swimwear.jpg", title: "Editorial swimwear", description: "Confident studio fashion" },
+    { image: "assets/model-02-black-suit.jpg", title: "Modern tailoring", description: "Sharp and timeless style" },
+    { image: "assets/model-03-red-dress.jpg", title: "Evening elegance", description: "A bold seasonal look" },
+    { image: "assets/model-04-white-shirt.jpg", title: "Classic menswear", description: "Clean contemporary styling" },
+    { image: "assets/model-05-casual-style.jpg", title: "Casual essentials", description: "Relaxed everyday fashion" },
+    { image: "assets/model-06-denim-look.jpg", title: "Denim editorial", description: "A modern streetwear look" },
+    { image: "assets/model-07-black-fashion.jpg", title: "Minimalist fashion", description: "Understated editorial style" },
+    { image: "assets/model-08-open-jacket.jpg", title: "Studio portrait", description: "Confident menswear editorial" }
+  ],
+  footer: "IMG MODELS ·  WEBSITE · @2026 copyright.",
+
+  // LOGIN — CHANGE THESE VALUES TO SET YOUR DEMO LOGIN DETAILS
+  // These are front-end demo credentials, not secure account authentication.
+  login: {
+    username: "crewuser98",
+    password: "@Mike243",
+    eyebrow: "MEMBER ACCESS",
+    title: "Welcome back",
+    text: "Sign in to continue to the ImgModels.",
+    button: "LOG IN",
+    usernameLabel: "Username",
+    passwordLabel: "Password",
+    usernamePlaceholder: "Enter username",
+    passwordPlaceholder: "Enter password",
+  },
+
+  // AFTER-LOGIN NOTICE PHOTO — shown at the top-right of the notice page.
+  // Keep this path editable; replace the file in assets/ or change the filename here.
+  notice: {
+    picture: "assets/mikel.jpeg",
+    symbol: "🎞️",
+    label: "CONTRACT FORM",
+    title: "MIKE DANIEL",
+    paragraphOne: "Dear Mike, we are hereby offering you a six months professional contract in our company @IMGMODELS, we are highly impressed by your skills and believe you can bring a unique expertise align perfectly with our creative vision.",
+    paragraphTwo: "We are offering you a period of six months professional photo shoots by yourselfs, meaning you are starting the shoots by yourself and your crew, which will include productions of (3) three professional albums, as discriptions wil be given once you accept contract.",
+    paragraphThree: "Your contract begins as soon as you accept our offer and you submit your resume, kindly note contract offer $300,000.00 and partial payment will be disbursed at the midpoint of your projects, with the balance paid upon successful completion of the agreed upon shoots.",
+    paragraphFour: "There is a strong probability of extending this contract beyond six months period, depends on project’s performance.",
+    paragraphFive: "Kindly accept and submit your resume or decline the contract offer.",
+    continueButton: "PROCEED"
+  },
+
+  // LOADING BEHAVIOUR — change delay times and loading labels here
+  behaviour: {
+    loginDelayMs: 4000,          // 4 seconds before opening the notice page
+    decisionDelayMs: 3000,       // 3 seconds before showing Accept / Decline result
+    loginLoadingText: "PLEASE WAIT...",
+    acceptLoadingText: "PROCESSING...",
+    declineLoadingText: "PROCESSING..."
+  },
+
+  // ACCEPT / DECLINE PAGE — edit button labels and result messages here
+  decision: {
+    eyebrow: "CONTRACT RESPONSE", title: "Accept or Decline?",
+    text: "Accepting this contract means you have read and understand the contract and the company terms..",
+    acceptButton: "ACCEPT", declineButton: "DECLINE",
+    successMessage: "✓ Successfully accepted — contract complete kindly wait for next email for your resume.",
+    declineMessage: "✕ Unsuccessful — you declined the demonstration request.",
+    homeButton: "Return to homepage"
+  }
+};
+
+/* RENDER SETTINGS — normally no need to edit below this line */
+function setText(id,value){document.getElementById(id).textContent=value;}
+function renderSite(){
+  document.title=SITE.pageTitle;
+  document.documentElement.style.setProperty('--navy',SITE.colours.navy);
+  document.documentElement.style.setProperty('--ink',SITE.colours.ink);
+  document.documentElement.style.setProperty('--cream',SITE.colours.cream);
+  document.documentElement.style.setProperty('--notice-bg',SITE.colours.notice);
+  document.documentElement.style.setProperty('--gold',SITE.colours.gold);
+  document.getElementById('brand').innerHTML=SITE.brandLines.map(line=>`<span>${escapeHTML(line)}</span>`).join('');
+  document.getElementById('navigation').innerHTML=SITE.navigation.map((item,i)=>`<a href="#${i===1?'new':'home'}" onclick="showPage('home')">${escapeHTML(item)}</a>`).join('');
+  document.getElementById('hero').style.backgroundImage=`linear-gradient(90deg,rgba(12,35,64,.72),rgba(12,35,64,.06)),url("${SITE.hero.image}")`;
+  setText('heroEyebrow',SITE.hero.eyebrow);setText('heroTitle',SITE.hero.title);setText('heroText',SITE.hero.text);setText('heroButton',SITE.hero.button);
+  setText('collectionEyebrow',SITE.collection.eyebrow);setText('collectionTitle',SITE.collection.title);setText('footerText',SITE.footer);
+  document.getElementById('products').innerHTML=SITE.products.map(p=>`<article class="product"><img src="${p.image}" alt="${escapeHTML(p.title)}"><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description)}</p></article>`).join('');
+  setText('loginEyebrow',SITE.login.eyebrow);setText('loginTitle',SITE.login.title);setText('loginText',SITE.login.text);setText('loginButton',SITE.login.button);
+  const usernameLabel=document.querySelector('label[for="username"]');
+  const passwordLabel=document.querySelector('label[for="password"]');
+  if(usernameLabel) usernameLabel.textContent=SITE.login.usernameLabel;
+  if(passwordLabel) passwordLabel.textContent=SITE.login.passwordLabel;
+  document.getElementById('username').placeholder=SITE.login.usernamePlaceholder;
+  document.getElementById('password').placeholder=SITE.login.passwordPlaceholder;
+  const noticePhoto=document.getElementById('noticePhoto');
+  noticePhoto.onerror=()=>{noticePhoto.alt='Picture not found. Check SITE.notice.picture and the image file location.';noticePhoto.style.visibility='hidden';};
+  noticePhoto.onload=()=>{noticePhoto.style.visibility='visible';};
+  noticePhoto.src=SITE.notice.picture;setText('noticeSymbol',SITE.notice.symbol);setText('noticeLabel',SITE.notice.label);setText('noticeTitle',SITE.notice.title);setText('noticeParagraphOne',SITE.notice.paragraphOne);setText('noticeParagraphTwo',SITE.notice.paragraphTwo);setText('noticeParagraphThree',SITE.notice.paragraphThree);setText('noticeParagraphFour',SITE.notice.paragraphFour);setText('noticeParagraphFive',SITE.notice.paragraphFive);setText('continueButton',SITE.notice.continueButton);
+  setText('decisionEyebrow',SITE.decision.eyebrow);setText('decisionTitle',SITE.decision.title);setText('decisionText',SITE.decision.text);setText('acceptButton',SITE.decision.acceptButton);setText('declineButton',SITE.decision.declineButton);setText('successResult',SITE.decision.successMessage);setText('declineResult',SITE.decision.declineMessage);setText('homeButton',SITE.decision.homeButton);
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none'});const page=document.getElementById(id);page.classList.add('active');page.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+let loginBusy=false;
+let decisionBusy=false;
+async function loginDemo(){
+  if(loginBusy)return;
+  const u=document.getElementById('username').value.trim();
+  const p=document.getElementById('password').value;
+  if(u!==SITE.login.username||p!==SITE.login.password){setText('loginError','Incorrect username or password. Please try again.');return;}
+  loginBusy=true;
+  const button=document.getElementById('loginButton');
+  button.disabled=true;button.textContent=SITE.behaviour.loginLoadingText;
+  setText('loginError','');
+  await new Promise(resolve=>setTimeout(resolve,SITE.behaviour.loginDelayMs));
+  button.disabled=false;button.textContent=SITE.login.button;loginBusy=false;
+  showPage('notice');
+}
+async function showResult(accepted){
+  if(decisionBusy)return;
+  decisionBusy=true;
+  const accept=document.getElementById('acceptButton');
+  const decline=document.getElementById('declineButton');
+  const chosen=accepted?accept:decline;
+  const original=chosen.textContent;
+  accept.disabled=true;decline.disabled=true;
+  chosen.textContent=accepted?SITE.behaviour.acceptLoadingText:SITE.behaviour.declineLoadingText;
+  document.getElementById('successResult').classList.remove('show');
+  document.getElementById('declineResult').classList.remove('show');
+  await new Promise(resolve=>setTimeout(resolve,SITE.behaviour.decisionDelayMs));
+  chosen.textContent=original;accept.disabled=false;decline.disabled=false;decisionBusy=false;
+  document.getElementById('successResult').classList.toggle('show',accepted);
+  document.getElementById('declineResult').classList.toggle('show',!accepted);
+}
+renderSite();
+</script>
+</body></html>
